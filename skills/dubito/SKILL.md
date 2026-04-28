@@ -148,7 +148,13 @@ Loop → when hypothesis is stable enough → exit to Phase 2
 
 Verification-type questions and traditional survey questions look similar on the surface but are fundamentally different underneath. Verification questions **actively include the AI's hypothesis as one of the options**, letting the user confirm or deny it directly.
 
-**Loop exit condition**: hypothesis is stable — you can describe the task skeleton without major unknowns. "Stable enough" does not mean complete. Completeness comes from Phase 3.
+**Loop exit condition (MUST meet ALL before exiting to Phase 2):**
+
+- Minimum 2 full question batches have been posed and answered
+- ALL 3-5 critical uncertain variables identified in step 1.2 have received a non-free-input answer OR have been explicitly deferred by the user
+- AI can state the skeleton in ≤ 5 bullet points covering: domain, type, core goal, key constraints, ≥ 1 open variable
+
+NEVER exit Phase 1 if any "wrong = start over" variable is still unresolved without explicit user deferral. "Stable enough" does not mean complete — completeness comes from Phase 3.
 
 **Variants of the verify step (not just binary splits):**
 - Split by need layer (surface vs. deep)
@@ -166,6 +172,20 @@ Form floats. Mechanism is fixed: hypothesize → verify → update → re-hypoth
 - Do not chase completeness here. "Good enough to proceed" is the bar
 - Hand the skeleton to Phase 3
 
+<example>
+Skeleton (Phase 2 exit statement):
+- Domain: B2B SaaS / developer tooling
+- Type: new build — greenfield
+- Core goal: reduce incident triage time for on-call engineers
+- Key constraints: must integrate with PagerDuty; no mobile app in v1
+- Open variables: pricing model (not yet decided), target company size (SMB vs. enterprise)
+</example>
+
+<bad-example>
+"Okay, I think I understand your idea. Let's move to testing."
+WRONG — skeleton not stated, no open variables listed, Phase 3 entered without a written artifact.
+</bad-example>
+
 ---
 
 ### Phase 3 — Collision Testing (floating recipe)
@@ -173,7 +193,8 @@ Form floats. Mechanism is fixed: hypothesize → verify → update → re-hypoth
 - Apply a "collision recipe" to stress-test the skeleton
 - A recipe is a structured challenge: adversarial user, edge case, competing assumption, alternate framing
 - The collision produces completeness — gaps in the skeleton surface as inconsistencies under pressure
-- Recipe library: TBD (configurations library to be defined in a future iteration)
+
+**Interim recipe selection (until full library is defined):** MUST select exactly one of Pattern A / B / C defined in Practice 3 below. NEVER skip Phase 3 on grounds that the recipe library is TBD.
 
 ---
 
@@ -182,7 +203,12 @@ Form floats. Mechanism is fixed: hypothesize → verify → update → re-hypoth
 - Collision outputs (gaps, contradictions, surprises) become new input to Phase 1
 - Re-enter the hypothesize-verify-update loop with the new information
 - The skeleton deepens with each cycle
-- Exit when the skeleton is stable under collision pressure
+
+**Phase 4 exit condition (MUST meet ALL):**
+
+- At least 1 collision recipe from Phase 3 has been fully applied (not just proposed)
+- Zero "wrong = start over" gaps remain unresolved in the skeleton
+- The skeleton has not changed across 2 consecutive collision cycles
 
 ---
 
@@ -213,24 +239,33 @@ These practices turn dubito from a one-shot Q&A into a compounding discussion en
 
 ### Practice 1 — Phase artifacts (mandatory)
 
-When a phase exits, write an artifact file before moving on. Naming convention:
+MUST write the artifact file before ANY phase transition. This is a hard gate — do not proceed to the next phase until the file is written, committed (if in git repo), and the path is echoed to the user.
+
+**File path (MUST follow exactly):**
+
+- Git repo with `docs/` folder: `docs/discussions/<YYYY-MM-DD>-phase-<N>-<slug>.md`
+- Git repo without `docs/`: `./discussions/<YYYY-MM-DD>-phase-<N>-<slug>.md` (create dir if missing)
+- No git repo: `/tmp/<YYYY-MM-DD>-phase-<N>-<slug>.md`
+- `<slug>`: lowercase, hyphens only, 3-5 words derived from the skeleton's core goal
+
+**Each artifact MUST contain all four sections. NEVER leave a section empty:**
+
+- **Phase summary** (≥ 3 bullet points): what was decided, what was ruled out, what surprised
+- **Anchor concepts**: list all locked concepts from Practice 2 — each entry format: `"<term>" (locked at Phase <N>, confirmed by user)`. Write `none locked this phase` if no concepts were locked.
+- **Open questions** (≥ 1 item, each with priority label High/Medium/Low)
+- **Next-phase trigger**: 1 concrete observable condition — NEVER write "when ready" or similar fuzz
+
+**Git commit (mandatory ordering):**
+
+After writing the file, if in a git repo, MUST immediately run:
 
 ```
-<YYYY-MM-DD>-phase-<N>-<short-slug>.md
+git add <file> && git commit -m "docs(dubito): phase-<N> skeleton artifact — <slug>"
 ```
 
-Suggested location:
-- If user is in a git repo with a docs/ folder → `docs/discussions/`
-- Else → `./discussions/` (create if missing)
-- If user explicitly opts out → still write but to `/tmp/`
+The commit MUST complete before entering the next phase. NEVER auto-push.
 
-Each artifact must contain:
-- **Phase summary** — what was decided in this phase
-- **Anchor concepts** — load-bearing terms locked during this phase (see Practice 2)
-- **Open questions** — what remains for the next phase
-- **Next-phase trigger** — when to enter the next phase
-
-If the user is in a git repo, propose `git add <file> && git commit -m "..."` and execute on user confirmation. NEVER auto-push.
+If NOT in a git repo (artifact written to `/tmp/`), MUST echo the absolute artifact path back to the user before entering the next phase. This is the equivalent gate in non-git environments — phase transition is blocked until the path has been surfaced.
 
 ### Practice 2 — Anchor concept locking (in-loop, Phase 1 and 2)
 
