@@ -31,7 +31,7 @@ dubito 运行一套 4 阶段骨架挖掘（Skeleton Discovery）流程：
 
 ## 安装
 
-**通过 Claude Code 插件市场（推荐）：**
+**通过 Claude Code 插件市场——用户级（推荐）：**
 
 在任意 Claude Code 会话中执行：
 
@@ -39,6 +39,22 @@ dubito 运行一套 4 阶段骨架挖掘（Skeleton Discovery）流程：
 /plugin marketplace add aquarius-wing/dubito
 /plugin install dubito@dubito
 ```
+
+安装到**用户级**作用域——本机所有项目都可用。
+
+**通过 Claude Code 插件市场——项目级（与协作者共享）：**
+
+如果你想让某个仓库的所有协作者都自动启用 dubito，安装到项目级即可。
+安装状态会写入该仓库的 `.claude/settings.json`，任何人打开这个项目都会拿到同一份插件配置。
+
+在终端中，于目标仓库目录下执行：
+
+```bash
+claude plugin marketplace add aquarius-wing/dubito
+claude plugin install dubito@dubito --scope project
+```
+
+然后把 `.claude/settings.json` 提交到 git，团队其他人就能自动获取。
 
 **手动安装（克隆仓库）：**
 

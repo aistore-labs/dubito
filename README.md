@@ -31,7 +31,7 @@ Dubito runs a 4-phase skeleton-discovery workflow:
 
 ## Installation
 
-**Via Claude Code plugin marketplace (recommended):**
+**Via Claude Code plugin marketplace — user scope (recommended):**
 
 In any Claude Code session, run:
 
@@ -39,6 +39,23 @@ In any Claude Code session, run:
 /plugin marketplace add aquarius-wing/dubito
 /plugin install dubito@dubito
 ```
+
+This installs at **user scope** — available to you across all projects on this machine.
+
+**Via Claude Code plugin marketplace — project scope (share with collaborators):**
+
+If you want every collaborator on a specific repository to get dubito automatically,
+install it at project scope. The install state is written to that repo's
+`.claude/settings.json`, so anyone who opens the project gets the same plugin.
+
+From your terminal, inside the target repository:
+
+```bash
+claude plugin marketplace add aquarius-wing/dubito
+claude plugin install dubito@dubito --scope project
+```
+
+Then commit `.claude/settings.json` so the rest of the team picks it up.
 
 **Manual install (clone the repo):**
 
