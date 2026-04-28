@@ -31,23 +31,36 @@ Dubito runs a 4-phase skeleton-discovery workflow:
 
 ## Installation
 
-**Via Claude Code skills manager (recommended):**
+**Via Claude Code plugin marketplace (recommended):**
 
-```bash
-npx claude-skills add aquarius-wing/dubito
+In any Claude Code session, run:
+
+```
+/plugin marketplace add aquarius-wing/dubito
+/plugin install dubito@dubito
 ```
 
-**Manual install (global):**
+**Manual install (clone the repo):**
 
 ```bash
-git clone https://github.com/aquarius-wing/dubito ~/.claude/skills/dubito
+git clone https://github.com/aquarius-wing/dubito ~/dubito
 ```
 
-**Manual install (per project):**
+Then add it as a local marketplace inside Claude Code:
 
-```bash
-git clone https://github.com/aquarius-wing/dubito .claude/skills/dubito
 ```
+/plugin marketplace add ~/dubito
+/plugin install dubito@dubito
+```
+
+**Paste into your LLM (no install):**
+
+If you're not using Claude Code, you can still use dubito with any LLM
+(Claude.ai, ChatGPT, Gemini, etc.). Open this repo's
+[`SKILL.md`](https://github.com/aquarius-wing/dubito/blob/main/skills/dubito/SKILL.md)
+on GitHub, copy the full contents, and paste it into your LLM session as a
+system / context message. The model will follow the dubito 4-phase workflow
+for the rest of the conversation.
 
 ---
 
@@ -77,7 +90,7 @@ Beyond the 4-phase workflow, SKILL.md defines three compounding practices that t
 
 ## See also
 
-- [`SKILL.md`](./SKILL.md) — executable instructions for the AI (4-phase workflow, engineering practices, anti-patterns, examples)
+- [`SKILL.md`](./skills/dubito/SKILL.md) — executable instructions for the AI (4-phase workflow, engineering practices, anti-patterns, examples)
 
 ---
 

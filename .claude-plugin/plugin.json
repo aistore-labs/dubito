@@ -1,0 +1,12 @@
+{
+  "name": "dubito",
+  "description": "A Cartesian skeleton-discovery engine for Claude Code — runs a 4-phase hypothesize-verify-update dialog to excavate the real task from vague framing.",
+  "version": "0.1.0",
+  "author": {
+    "name": "aquarius-wing"
+  },
+  "homepage": "https://github.com/aquarius-wing/dubito",
+  "repository": "https://github.com/aquarius-wing/dubito",
+  "license": "MIT",
+  "keywords": ["skill", "discovery", "ideation", "claude-code"]
+}

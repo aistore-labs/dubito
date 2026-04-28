@@ -31,23 +31,33 @@ dubito 运行一套 4 阶段骨架挖掘（Skeleton Discovery）流程：
 
 ## 安装
 
-**通过 Claude Code 技能管理器（推荐）：**
+**通过 Claude Code 插件市场（推荐）：**
 
-```bash
-npx claude-skills add aquarius-wing/dubito
+在任意 Claude Code 会话中执行：
+
+```
+/plugin marketplace add aquarius-wing/dubito
+/plugin install dubito@dubito
 ```
 
-**手动安装（全局）：**
+**手动安装（克隆仓库）：**
 
 ```bash
-git clone https://github.com/aquarius-wing/dubito ~/.claude/skills/dubito
+git clone https://github.com/aquarius-wing/dubito ~/dubito
 ```
 
-**手动安装（项目级）：**
+然后在 Claude Code 中将其作为本地 marketplace 添加：
 
-```bash
-git clone https://github.com/aquarius-wing/dubito .claude/skills/dubito
 ```
+/plugin marketplace add ~/dubito
+/plugin install dubito@dubito
+```
+
+**粘贴到大模型（免安装）：**
+
+不使用 Claude Code 也可以——任意大模型（Claude.ai、ChatGPT、Gemini 等）都能用 dubito。
+打开本仓库的 [`SKILL.md`](https://github.com/aquarius-wing/dubito/blob/main/skills/dubito/SKILL.md)，
+复制全文粘贴到你的大模型对话作为系统 / 上下文消息，模型即可在后续对话中按 dubito 的 4 阶段流程工作。
 
 ---
 
@@ -77,7 +87,7 @@ dubito 会以第一组问题开场——3-5 个问题同时给出，每个问题
 
 ## 延伸阅读
 
-- [`SKILL.md`](./SKILL.md) — 给 AI 看的执行指南（4 阶段流程、工程实践、反面模式（Anti-Pattern）、完整示例）
+- [`SKILL.md`](./skills/dubito/SKILL.md) — 给 AI 看的执行指南（4 阶段流程、工程实践、反面模式（Anti-Pattern）、完整示例）
 
 ---
 
